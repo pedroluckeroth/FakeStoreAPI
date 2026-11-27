@@ -1,344 +1,239 @@
-<html lang="en">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedro Luckeroth</title>
-
-    <!-- jQuery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <!-- jQuery -->
-
-    <script>
-
-        (function ($) {
-
-            // Pega API e lista produtos
-            $.getJSON('https://diwserver.vps.webdock.cloud/products', function (data) {
-
-                data.products.forEach(element => {
-
-                    $('#products').append(`
-                    <li class="product-card-body">
-                        <a href="detalhes.html?id=`+ element.id + `">
-            
-                        <div class="product-card-img">
-                            <img class="product-card-img2" src="`+ element.image + `" alt="">
-                        </div>
-
-                        <div class="product-card-info">
-                            <span class="product-card-name">
-                                `+ element.title + `
-                            </span>
-
-                            <span class="product-card-price">
-                                R$: `+ element.price + `
-                            </span>
-
-                            <span class="product-card-category">
-                                `+ element.articleType + `
-                            </span>
-                        </div>
-
-                        </a>
-                    </li>
-                `);
-                });
-
-            });
-
-            // Pega todas as Categorias e as lista dentro do <select>
-            $.getJSON('https://diwserver.vps.webdock.cloud/products/categories', function (data) {
-
-
-                $('#cat').append(`
-                <option value="null">Selecione</option>
-                    `);
-                data.forEach(element => {
-                    $('#cat').append(`
-                    <option value="`+ element + `">` + element + `</option>
-                    `);
-                });
-
-            });
-
-
-
-        })(jQuery);
-    </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21190f">
+  <meta name="description" content="Mundo das Chuteiras — catálogo acadêmico de produtos esportivos.">
+  <title>Mundo das Chuteiras</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
+<body>
+  <div class="topline">
+    <span>CATÁLOGO ESPORTIVO</span>
+    <span>Projeto acadêmico · PUC Minas São Gabriel</span>
+  </div>
 
-<body id="main">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Mundo das Chuteiras — início">
+      <img src="assets/logo.png" alt="Logo Mundo das Chuteiras">
+      <span class="brand-name">Mundo das <strong>Chuteiras</strong></span>
+    </a>
 
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#acervo">Acervo original</a>
+      <a href="#sobre">Sobre o projeto</a>
+    </nav>
+    <a class="header-link" href="#catalogo">Ver produtos <span aria-hidden="true">↗</span></a>
+  </header>
 
-    <!-- HEADER -->
-    <div id="header">
-        <div id="logo">
-            <a href="index.html">
-                <img id="logo-img" src="assets/logo.png" alt="">
-            </a>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MUNDO DAS CHUTEIRAS</p>
+        <h1 id="hero-title">O jogo começa<br>pela escolha.</h1>
+        <p class="hero-description">Encontre seu próximo par no catálogo. Pesquise modelos, filtre por categoria e consulte as informações de cada produto.</p>
+        <a class="button button-dark" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+        <p class="hero-footnote">Produtos carregados diretamente da API do projeto.</p>
+      </div>
+
+      <div class="hero-gallery" aria-label="Galeria de chuteiras">
+        <div class="gallery-frame">
+          <figure class="gallery-slide is-active">
+            <img src="assets/chuteraamarela.png" alt="Chuteira amarela e preta do acervo original">
+            <figcaption>01 <span>AMARELA</span></figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="assets/chuteiraazulcaro.png" alt="Chuteira azul e branca do acervo original">
+            <figcaption>02 <span>AZUL</span></figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="assets/chuterapreta.png" alt="Chuteira preta do acervo original">
+            <figcaption>03 <span>PRETA</span></figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="assets/chuterarosa.png" alt="Chuteira rosa e preta do acervo original">
+            <figcaption>04 <span>ROSA</span></figcaption>
+          </figure>
         </div>
-        <div id="search-bar">
-            <span id="greetings">Mundo das Chuteiras</span>
-            <span id="aluno">Pedro Henrique Gomes Lückeroth - Sistemas de informação - 662967</span>
+        <div class="gallery-controls">
+          <span class="gallery-label">MODELOS EM DESTAQUE</span>
+          <div class="gallery-actions">
+            <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Imagem anterior">←</button>
+            <span class="gallery-position" id="gallery-position" aria-live="polite">01 / 04</span>
+            <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Próxima imagem">→</button>
+          </div>
         </div>
+      </div>
+      <div class="hero-index" aria-hidden="true">MC / 2022</div>
+    </section>
+
+
+    <section class="archive-section" id="acervo" aria-labelledby="archive-title">
+      <div class="archive-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ACERVO ORIGINAL</p>
+          <h2 id="archive-title">Modelos fotografados para o trabalho</h2>
+        </div>
+        <div class="archive-controls">
+          <p>Imagens que já faziam parte dos arquivos do projeto de 2022.</p>
+          <div class="archive-actions">
+            <button class="gallery-arrow" id="archive-prev" type="button" aria-label="Ver imagens anteriores">←</button>
+            <button class="gallery-arrow" id="archive-next" type="button" aria-label="Ver próximas imagens">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="archive-viewport" id="archive-viewport" tabindex="0" aria-label="Galeria horizontal de fotografias originais das chuteiras">
+        <div class="archive-track">
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/Chuteira_Meia_Predator_Edge.4_FXG_Laranja_GW0992_22_model.jpg" alt="Chuteira com meia integrada, nas cores laranja e vermelho." loading="lazy"></div>
+            <figcaption>Predator Edge</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefabranca1.png" alt="Chuteira branca em vista lateral." loading="lazy"></div>
+            <figcaption>Branca clássica</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa6.png" alt="Modelo preto de perfil baixo." loading="lazy"></div>
+            <figcaption>Preta básica</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa13.png" alt="Modelo azul-marinho com detalhe claro." loading="lazy"></div>
+            <figcaption>Azul-marinho</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutebaaremala4.png" alt="Chuteira amarela fotografada de cima." loading="lazy"></div>
+            <figcaption>Amarela — vista superior</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutebaaremla3.png" alt="Registro da chuteira amarela durante uma partida." loading="lazy"></div>
+            <figcaption>Amarela em uso</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chuteraazulcarodnv.png" alt="Modelo azul com detalhes brancos." loading="lazy"></div>
+            <figcaption>Azul e branca</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chuterbaaremala2.png" alt="Chuteira amarela com solado de travas." loading="lazy"></div>
+            <figcaption>Amarela de campo</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa9.png" alt="Modelo azul com solado claro." loading="lazy"></div>
+            <figcaption>Azul de salão</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chuteiraazulclaro.png" alt="Chuteira em tons de azul-claro." loading="lazy"></div>
+            <figcaption>Azul-clara</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa11.png" alt="Modelo vermelho de perfil baixo." loading="lazy"></div>
+            <figcaption>Vermelha</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa3.png" alt="Chuteira branca com detalhe caramelo no solado." loading="lazy"></div>
+            <figcaption>Branca e caramelo</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa4.png" alt="Modelo preto com detalhe verde." loading="lazy"></div>
+            <figcaption>Preta e verde</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa10.png" alt="Chuteira preta com solado claro." loading="lazy"></div>
+            <figcaption>Preta clássica</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chuteiramarelaclara.png" alt="Modelo amarelo-limão com solado em tom dourado." loading="lazy"></div>
+            <figcaption>Amarela neon</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa12.png" alt="Chuteira preta com detalhes vermelhos." loading="lazy"></div>
+            <figcaption>Preta e vermelha</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chuteirarosasemcadards.png" alt="Modelo rosa e preto com solado texturizado." loading="lazy"></div>
+            <figcaption>Rosa e preta</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa5.png" alt="Chuteira branca de perfil baixo." loading="lazy"></div>
+            <figcaption>Branca — modelo 02</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa7.png" alt="Modelo branco com detalhes discretos." loading="lazy"></div>
+            <figcaption>Branca — modelo 03</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa2.png" alt="Chuteira branca com detalhes azuis." loading="lazy"></div>
+            <figcaption>Branca e azul</figcaption>
+          </figure>
+          <figure class="archive-item">
+            <div class="archive-image"><img src="assets/chutefa8.png" alt="Modelo preto com detalhe verde-limão." loading="lazy"></div>
+            <figcaption>Preta e verde-limão</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="archive-footnote">Esta galeria reúne fotografias locais do projeto. O catálogo abaixo continua sendo carregado pela API.</p>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> PRODUTOS</p>
+          <h2 id="catalog-title">Catálogo de chuteiras</h2>
+        </div>
+        <p class="catalog-intro">Consulte os modelos disponíveis e abra um produto para ver os detalhes.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <form class="search-form" id="search-form" role="search">
+          <label class="visually-hidden" for="search-input">Buscar produto</label>
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="search-input" name="q" type="search" placeholder="Buscar por nome ou descrição" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </form>
+
+        <div class="filter-controls">
+          <label for="category-filter">Categoria</label>
+          <select id="category-filter">
+            <option value="">Todas</option>
+          </select>
+          <button class="clear-filters" id="clear-filters" type="button" hidden>Limpar filtros</button>
+        </div>
+      </div>
+
+      <div class="catalog-status">
+        <p id="result-count" aria-live="polite">Carregando produtos…</p>
+        <span>PREÇOS EM REAIS</span>
+      </div>
+
+      <div class="product-grid" id="products" aria-live="polite" aria-busy="true"></div>
+      <div class="catalog-message" id="catalog-message" hidden></div>
+    </section>
+
+    <section class="project-section" id="sobre" aria-labelledby="project-title">
+      <div class="project-mark">MC<span> / </span>22</div>
+      <div class="project-copy">
+        <p class="eyebrow">SOBRE O PROJETO</p>
+        <h2 id="project-title">Um exercício de desenvolvimento Front-End.</h2>
+        <p>O Mundo das Chuteiras foi desenvolvido por Pedro Lückeroth em 2022, como trabalho da disciplina Desenvolvimento Web Front-End, na PUC Minas — unidade São Gabriel.</p>
+      </div>
+      <a class="project-link" href="https://diwserver.vps.webdock.cloud/products" target="_blank" rel="noreferrer">API de produtos <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Mundo das <strong>Chuteiras</strong></a>
+    <p>Projeto acadêmico · Pedro Lückeroth · 2022</p>
+    <div class="social-links" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/pedroluckeroth/" target="_blank" rel="noreferrer">
+        <img src="assets/instagram.png" alt=""> Instagram
+      </a>
+      <a href="https://www.facebook.com/pedroluckeroth" target="_blank" rel="noreferrer">
+        <img src="assets/facebook.png" alt=""> Facebook
+      </a>
     </div>
-    <!-- HEADER -->
-
-    <!-- CONTENT -->
-    <div id="content">
-
-        <!-- PESQUISA E SLIDER -->
-        <div id="product-show">
-            <div id="product-finder">
-                <span id="finder-text-1">Pesquisa rápida - Encontre seu produto</span>
-                <span id="finder-text-2">Filtre as opções para o produto ideal</span>
-
-                <!-- FORM NOME PRODUTO -->
-                <form id="myFormName">
-                    <input id="myName" name="name" placeholder="Produto" />
-                    <input id="product-finder-btn" type="submit" value="Buscar" />
-
-                </form>
-
-
-
-            </div>
-            <div class="carousel-container">
-                <div class="carousel-slide">
-                    <img class="carousel-img" src="assets\chuteraamarela.png" alt="Imagem 1">
-                    <img class="carousel-img" src="assets\chuterbaaremala2.png" alt="Imagem 2">
-                    <img class="carousel-img" src="assets\chutebaaremla3.png" alt="Imagem 3">
-                    <img class="carousel-img" src="assets\chutebaaremala4.png" alt="Imagem 4">
-                </div>
-                <button class="carousel-prev">&#8249;</button>
-                <button class="carousel-next">&#8250;</button>
-            </div>
-
-
-        </div>
-        <!-- PESQUISA E SLIDER -->
-
-        <!-- CATALOGO PRODUTOS -->
-        <div id="product-catalog">
-
-            <!-- FORM CATEGORIA PRODUTOS -->
-            <form id="myFormCat">
-                <label for="cat">Categoria do produto:</label>
-                <select id="cat" name="categorias">
-
-                </select>
-            </form>
-
-            <div id="main-catalog">
-                <ul id="products">
-
-
-                </ul>
-            </div>
-        </div>
-        <!-- CATALOGO PRODUTOS -->
-
-    </div>
-    <!-- CONTENT -->
-
-
-    <!-- FOOTER -->
-    <div id="footer">
-        <div id="payment" class="footer_elements">
-            <span id="payment-text">Metodos de pagamento</span>
-            <img class="payment-img" src="./assets/american.png" alt="">
-            <img class="payment-img" src="./assets/elo.png" alt="">
-            <img class="payment-img" src="./assets/visa.png" alt="">
-        </div>
-        <div id="links" class="footer_elements">
-            <span id="links-text">Links Rápidos</span>
-            <a href="https://support.google.com/sites/?hl=pt#topic=7184580">Ajuda</a>
-            <a href="https://policies.google.com/faq?hl=en-US">FAQ</a>
-            <a href="https://policies.google.com/privacy?hl=pt-BR">Politica de privacidade</a>
-
-        </div>
-        <div id="social" class="footer_elements">
-            <span id="social-text">Redes Sociais</span>
-            <div class="social-imgs">
-                <a href="https://www.facebook.com/pedroluckeroth"><img src="./assets/facebook.png"
-                        class="media-object  img-responsive img-thumbnail"></a>
-                </a>
-                <a href="https://www.instagram.com/pedroluckeroth/"><img src="./assets/instagram.png"
-                        class="media-object  img-responsive img-thumbnail"></a>
-                </a>
-            </div>
-        </div>
-    </div>
-    <!-- FOOTER -->
-
+  </footer>
 </body>
-
-
-<script>
-    const carouselSlide = document.querySelector('.carousel-slide');
-    const carouselImages = document.querySelectorAll('.carousel-slide img');
-    const prevButton = document.querySelector('.carousel-prev');
-    const nextButton = document.querySelector('.carousel-next');
-    let counter = 1;
-    const size = carouselImages[0].clientWidth;
-
-    carouselSlide.style.transform = `translateX(${-size * counter}px)`;
-
-    nextButton.addEventListener('click', () => {
-        if (counter >= carouselImages.length - 1) return;
-        carouselSlide.style.transition = "transform 0.5s ease";
-        counter++;
-        carouselSlide.style.transform = `translateX(${-size * counter}px)`;
-    });
-
-    prevButton.addEventListener('click', () => {
-        if (counter <= 0) return;
-        carouselSlide.style.transition = "transform 0.5s ease";
-        counter--;
-        carouselSlide.style.transform = `translateX(${-size * counter}px)`;
-    });
-
-    carouselSlide.addEventListener('transitionend', () => {
-        if (carouselImages[counter].id === 'last-clone') {
-            carouselSlide.style.transition = "none";
-            counter = carouselImages.length - 2;
-            carouselSlide.style.transform = `translateX(${-size * counter}px)`;
-        }
-        if (carouselImages[counter].id === 'first-clone') {
-            carouselSlide.style.transition = "none";
-            counter = carouselImages.length - counter;
-            carouselSlide.style.transform = `translateX(${-size * counter}px)`;
-        }
-    });
-
-
-</script>
-
-<script>
-    (function ($) {
-
-
-
-
-
-        // Pega o form
-        const form = document.getElementById("myFormName");
-
-        // 'submit' event handler
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-
-            // Pesquisa o nome do produto
-            $.getJSON('https://diwserver.vps.webdock.cloud/products/search?query=' + sendData().name, function (data) {
-
-                $('#products').html(``);
-                data.forEach(element => {
-
-                    $('#products').append(`
-                        <li class="product-card-body">
-                            <a href="detalhes.html?id=`+ element.id + `">
-
-                            <div class="product-card-img">
-                                <img class="product-card-img2" src="`+ element.image + `" alt="">
-                            </div>
-
-                            <div class="product-card-info">
-                                <span class="product-card-name">
-                                    `+ element.title + `
-                                </span>
-
-                                <span class="product-card-price">
-                                    R$: `+ element.price + `,00
-                                </span>
-
-                                <span class="product-card-category">
-                                    `+ element.articleType + `
-                                </span>
-                            </div>
-
-                            </a>
-                        </li>
-                    `);
-                });
-
-            });
-
-        });
-
-
-        // Retorna o objeto com inputs do form
-        function sendData() {
-            const XHR = new XMLHttpRequest();
-
-            const FD = new FormData(form);
-
-            var inputs;
-            inputs = Object.fromEntries(FD);
-
-            return inputs;
-        }
-
-
-        // Ao escolher uma opção do <select>
-        $("#cat").on("change", function () {
-
-            selecionaCategoria();
-
-            $('#cat').blur();
-        });
-
-
-
-        function selecionaCategoria() {
-            var conceptName = $('#myFormCat').find(":selected").val();
-            
-            // Pesquisa Categorias e lista os produtos da categoria
-            var categoryProduct = conceptName;
-
-            $.getJSON('https://diwserver.vps.webdock.cloud/products/category/' + categoryProduct, function (data) {
-                $('#products').html(``);
-                data.products.forEach(element => {
-
-                    $('#products').append(`
-                        <li class="product-card-body">
-                            <a href="detalhes.html?id=`+ element.id + `">
-
-                            <div class="product-card-img">
-                                <img class="product-card-img2" src="`+ element.image + `" alt="">
-                            </div>
-
-                            <div class="product-card-info">
-                                <span class="product-card-name">
-                                    `+ element.title + `
-                                </span>
-
-                                <span class="product-card-price">
-                                    R$: `+ element.price + `,00
-                                </span>
-
-                                <span class="product-card-category">
-                                    `+ element.articleType + `
-                                </span>
-                            </div>
-
-                            </a>
-                        </li>
-                    `);
-                });
-            });
-        }
-
-
-    })(jQuery);
-</script>
-
-
 </html>
